@@ -1,0 +1,24 @@
+{version 1.7}
+
+[domineering]
+
+/*_
+    Basic Examples
+*/
+
+..|.. {thermograph
+L: (2, -1) (0, 1)
+R: (-2, -1) (0, 1)
+}
+
+/*_
+    Random example from MCGS/input/autotests/domineering_autotests/7x7_20_stones.test
+    with added temperature test
+*/
+
+
+...##.#|.######|.#.....|...##..|..###.#|##.....|#.....# {B loss, W win, thermograph
+L: (-1, -1) (-1, -1/2) (-3/2, 0)
+R: (-2, -1) (-2, -1/2) (-3/2, 0)
+}
+

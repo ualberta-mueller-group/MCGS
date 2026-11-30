@@ -1,0 +1,57 @@
+{version 1.7}
+
+/* The Drummond-Cole position, 14 empty, {2*|-2*}, from
+https://drummondcole.com/gabriel/academic/2star.pdf */
+
+[domineering]
+.#.##|...##|#....|#...#|###..
+{thermograph
+L: (2, -1) (2, 0) (0, 2)
+R: (-2, -1) (-2, 0) (0, 2)
+}
+ 
+[up_star] *
+[switch_game] (2 -2)
+[domineering]
+.#.##|...##|#....|#...#|###..
+{B loss, W loss}
+
+[domineering]
+
+/* Mazur / GPT, 26 empty, 9x8 grid, {17/8 | -2 + *}, t = 33/16, from
+https://www.proofatlas.ai/papers/berlekamp-domineering-temperature-counterexample/domineering_temperature_counterexample.pdf */
+#..######|##...####|#....####|###...###|###.#.###|....#....|.#######.|.#######. {thermograph
+L: (3, -1) (9/4, -1/4) (9/4, -1/8) (1/16, 33/16)
+R: (-2, -1) (-2, 0) (1/16, 33/16)
+}
+
+/*_
+    Examples by alfie on discord-gamesters
+*/
+
+/* alfie 2026-08-21, t = 67/32, 31 empty */
+#..###..#|##.....##|#....#.##|###...###|###.#.###|....#....|.#######.|.#######. 
+{thermograph
+L: (2, -1) (9/8, -1/8) (9/8, 1/16) (-29/32, 67/32)
+R: (-4, -1) (-29/32, 67/32)
+}
+
+/* switch +-2, 28 empty */
+##.#######|##.#######|#..#######|..########|#..#######|..########|#...######|#...#.#...|##......##|####.#.###
+{thermograph
+L: (3, -1) (0, 2)
+R: (-3, -1) (0, 2)
+}
+
+/* switch +-17/8, alfie 2026-10-18. 46 empty */
+[domineering]
+##...########|####.########|####.########|####...######|...###...####|##.#.....####|##.#.##...###|##...##.#.###|#####...#....|#####.######.|##....######.|##.##########|##.########## 
+{B win, W win} 
+/* the thermograph computation for this example is currently slow and is in domineering_temperature_hard.test */
+
+/* same game, test G +-17/8 = 0 */
+
+[switch_game] (17/8 -17/8)
+[domineering] ##...########|####.########|####.########|####...######|...###...####|##.#.....####|##.#.##...###|##...##.#.###|#####...#....|#####.######.|##....######.|##.##########|##.########## 
+{B loss, W loss}
+
