@@ -1,0 +1,34 @@
+{version 1.7}
+
+[gen_toads]
+1,1,1,0:X.......O /* b = 7, a = 1 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XX.......OO /* b = 7, a = 2 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXX.......OOO /* b = 7, a = 3 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXX.......OOOO /* b = 7, a = 4 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXX.......OOOOO /* b = 7, a = 5 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXX.......OOOOOO /* b = 7, a = 6 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXX.......OOOOOOO /* b = 7, a = 7 */
+[up_star] *
+{B loss}

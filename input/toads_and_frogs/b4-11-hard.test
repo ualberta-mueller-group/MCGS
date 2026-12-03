@@ -1,0 +1,66 @@
+{version 1.7}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXXXX....OOOOOOOOOOOO /* b = 4, a = 12 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXXXXX....OOOOOOOOOOOOO /* b = 4, a = 13 */
+[up_star] *
+{B loss}
+
+/*----------- b = 5 ----------- */
+[gen_toads]
+1,1,1,0:XXXXXXXXXX.....OOOOOOOOOO /* b = 5, a = 10 */
+[up_star] *
+{B loss}
+
+/*----------- b = 6 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXXXX......OOOOOOOOO /* b = 6, a = 9 */
+[up_star] *
+{B loss}
+
+/*----------- b = 7 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXXX.......OOOOOOOO /* b = 7, a = 8 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXX.......OOOOOOOOO /* b = 7, a = 9 */
+[up_star] *
+{B loss}
+
+/*----------- b = 8 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXXX........OOOOOOOO /* b = 8, a = 8 */
+[up_star] *
+{B loss}
+
+/*----------- b = 9 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXX.........OOOOOOO /* b = 9, a = 7 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXX.........OOOOOOOO /* b = 9, a = 8 */
+[up_star] *
+{B loss}
+
+/*----------- b = 10 ----------- */
+
+/* Did not try yet: b = 10, a = 7 */
+
+/*----------- b = 11 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXX...........OOOOOOO /* b = 11, a = 7 */
+[up_star] *
+{B loss}

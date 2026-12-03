@@ -1,0 +1,71 @@
+{version 1.7}
+
+[gen_toads]
+1,1,1,0:X.O /* b = 1, a = 1 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XX.OO /* b = 1, a = 2 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXX.OOO /* b = 1, a = 3 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXX.OOOO /* b = 1, a = 4 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXX.OOOOO /* b = 1, a = 5 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXX.OOOOOO /* b = 1, a = 6 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXX.OOOOOOO /* b = 1, a = 7 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXX.OOOOOOOO /* b = 1, a = 8 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXX.OOOOOOOOO /* b = 1, a = 9 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXX.OOOOOOOOOO /* b = 1, a = 10 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXXX.OOOOOOOOOOO /* b = 1, a = 11 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXXXX.OOOOOOOOOOOO /* b = 1, a = 12 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXXXXX.OOOOOOOOOOOOO /* b = 1, a = 13 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXXXXXX.OOOOOOOOOOOOOO /* b = 1, a = 14 */
+[up_star] *
+{B loss}

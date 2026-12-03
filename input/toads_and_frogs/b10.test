@@ -1,0 +1,28 @@
+{version 1.7}
+
+[gen_toads]
+1,1,1,0:X..........O /* b = 10, a = 1 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XX..........OO /* b = 10, a = 2 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXX..........OOO /* b = 10, a = 3 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXX..........OOOO /* b = 10, a = 4 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXX..........OOOOO /* b = 10, a = 5 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXX..........OOOOOO /* b = 10, a = 6 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXX..........OOOOOOO /* b = 10, a = 7 */
