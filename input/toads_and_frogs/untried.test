@@ -1,0 +1,43 @@
+{version 1.7}
+
+/*----------- b = 10 ----------- */
+
+/* Did not try yet: b = 10, a = 7: not 0, not star */
+[gen_toads]
+1,1,1,0:XXXXXXX..........OOOOOOO /* b = 10, a = 7 */
+{B win}
+
+[gen_toads]
+1,1,1,0:XXXXXXX..........OOOOOOO /* b = 10, a = 7 */
+[up_star] *
+{B win}
+
+[gen_toads]
+1,1,1,0:XXXXXXX..........OOOOOOO /* b = 10, a = 7 */
+[nimber] 2
+{B }
+
+/*----------- b = 11 or more ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXX...........OOOOOOO /* b = 11, a = 7, timed out 10000s */
+[up_star] *
+{B loss}
+
+/* Did not try b = 12, a = 7, not in calr3's table */
+[gen_toads]
+1,1,1,0:XXXXXXX............OOOOOOO /* b = 12, a = 7 */
+{B }
+
+[gen_toads]
+1,1,1,0:XXXXXX.............OOOOOO /* b = 13, a = 6, timed out 1000s */ */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXX..............OOOOOO /* b = 14, a = 6 did not try yet */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXX...............OOOOOO /* b = 15, a = 6 did not try yet */
+[up_star] *
+{B loss}

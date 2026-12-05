@@ -185,11 +185,11 @@ MAX = 14
 # write_b8()
 # write_b9()
 # write_b10()
-write_b11()
+# write_b11()
 # write_b12()
 # write_b13()
 # write_b14()
 # write_b15()
-# write_b16_to_30()
+write_b16_to_30()
 
 

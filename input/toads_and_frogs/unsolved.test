@@ -1,0 +1,51 @@
+{version 1.7}
+/* unsolved with 10000s, 32 bit TT on Mac M4 laptop */
+
+/*----------- b = 4 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXXXXX....OOOOOOOOOOOOO /* b = 4, a = 13 */
+[up_star] *
+{B loss}
+
+/*----------- b = 6 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXXXX......OOOOOOOOO /* b = 6, a = 9 */
+[up_star] *
+{B loss}
+
+/*----------- b = 7 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXXXX.......OOOOOOOOO /* b = 7, a = 9 */
+[up_star] *
+{B loss}
+
+/*----------- b = 8 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXXX........OOOOOOOO /* b = 8, a = 8 */
+[up_star] *
+{B loss}
+
+/*----------- b = 9 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXXX.........OOOOOOOO /* b = 9, a = 8 */
+[up_star] *
+{B loss}
+
+/*----------- b = 20 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXX....................OOOOO /* b = 20, a = 5 */
+{B loss}
+
+/*----------- b = 21 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXX.....................OOOOO /* b = 21, a = 5 */
+[up_star] *
+{B loss}
+

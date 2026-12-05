@@ -1,0 +1,24 @@
+{version 1.7}
+
+[gen_toads]
+1,1,1,0:X............O /* b = 12, a = 1 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XX............OO /* b = 12, a = 2 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXX............OOO /* b = 12, a = 3 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXX............OOOO /* b = 12, a = 4 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXX............OOOOO /* b = 12, a = 5 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXX............OOOOOO /* b = 12, a = 6 */

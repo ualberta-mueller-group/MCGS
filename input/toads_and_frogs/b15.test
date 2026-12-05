@@ -1,0 +1,23 @@
+{version 1.7}
+
+[gen_toads]
+1,1,1,0:X...............O /* b = 15, a = 1 */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XX...............OO /* b = 15, a = 2 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXX...............OOO /* b = 15, a = 3 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXX...............OOOO /* b = 15, a = 4 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXX...............OOOOO /* b = 15, a = 5 */
+{B loss}
+

@@ -23,6 +23,3 @@
 [gen_toads]
 1,1,1,0:XXXXXX..........OOOOOO /* b = 10, a = 6 */
 {B loss}
-
-[gen_toads]
-1,1,1,0:XXXXXXX..........OOOOOOO /* b = 10, a = 7 */
