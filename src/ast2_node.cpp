@@ -419,7 +419,7 @@ game* ast2_plusminus_game::make_game(bool negate) const
         else if constexpr (IS_GAME_LIST)
             return node_ptr->make_game_list(negate);
         else
-            static_assert(false);
+            static_assert(deferred_false_v<node_t>);
 
         assert(false);
     }, node_ptr_variant);
@@ -840,7 +840,7 @@ game* ast2_unbraced_cgt_game::make_game(bool negate) const
             return options_shared;
         }
         else
-            static_assert(false);
+            static_assert(deferred_false_v<node_t>);
 
         assert(false);
     };

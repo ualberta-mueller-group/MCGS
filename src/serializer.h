@@ -224,7 +224,7 @@ struct serializer<
         else if constexpr (std::is_same_v<T, uint64_t>)
             os.write_u64(val);
         else
-            static_assert(false);
+            static_assert(deferred_false_v<T>, "Not implemented!");
     }
 
     inline static T load(i_ibuffer& is, serializer_ctx* ctx)
@@ -246,7 +246,7 @@ struct serializer<
         else if constexpr (std::is_same_v<T, uint64_t>)
             return is.read_u64();
         else
-            static_assert(false);
+            static_assert(deferred_false_v<T>, "Not implemented!");
     }
 };
 
