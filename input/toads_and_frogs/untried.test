@@ -30,7 +30,7 @@
 {B }
 
 [gen_toads]
-1,1,1,0:XXXXXX.............OOOOOO /* b = 13, a = 6, timed out 1000s */ */
+1,1,1,0:XXXXXX.............OOOOOO /* b = 13, a = 6, timed out 1000s */
 {B loss}
 
 [gen_toads]
