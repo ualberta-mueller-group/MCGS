@@ -1,5 +1,6 @@
 #include "gen_toads.h"
 
+#include <limits>
 #include <vector>
 #include <string>
 #include <ostream>
@@ -7,7 +8,9 @@
 #include <utility>
 
 #include "cgt_basics.h"
+#include "cgt_integer_game.h"
 #include "cgt_move.h"
+#include "safe_arithmetic.h"
 #include "throw_assert.h"
 #include "game.h"
 #include "strip.h"
@@ -218,10 +221,219 @@ const std::vector<int> gen_toads::get_params() const
     });                //
 }
 
-//split_result gen_toads::_split_impl() const
-//{
-//    assert(false);
-//}
+split_result gen_toads::_split_impl() const
+{
+    const vector<int>& board = board_const();
+    const size_t board_size = board.size();
+
+    if (board_size == 0)
+        return {};
+
+    const size_t wall_thicknesss = _max_jump + 1;
+
+    // NOTATION: "start" and "last" are in the interval, "end" is just outside!
+    vector<pair<size_t, size_t>> subgame_intervals; // [start, last], end)
+    size_t subgame_start = 0;
+
+    /*
+       current_seam_start: index of START of left wall
+       current_seam_last: index of LAST of right wall (OR current_seam_start if none)
+       b_count: current left wall width (OR overestimate if left wall confirmed)
+       w_count: current speculative right wall width
+    */
+    bool in_seam = false;
+    size_t current_seam_start;
+    size_t current_seam_last;
+    size_t b_count;
+    size_t w_count;
+
+    auto do_empty_color_update = [&](size_t i) -> void
+    {
+        if (!in_seam)
+            return;
+
+        if (current_seam_start < current_seam_last)
+        {
+            assert(current_seam_last - current_seam_start + 1 >= wall_thicknesss * 2);
+
+            // Have seam, but do we have a subgame?
+            const size_t subgame_end = current_seam_start;
+
+            if (subgame_end > subgame_start)
+                subgame_intervals.emplace_back(subgame_start, subgame_end - 1);
+
+            subgame_start = current_seam_last + 1;
+        }
+
+        in_seam = false;
+    };
+
+    // NOTE: "updates" are harmless/ignored if `in_seam == false`
+    for (size_t i = 0; i < board_size; i++)
+    {
+        const int c = board[i];
+        assert(is_empty_black_white(c));
+
+        if (c == BLACK)
+        {
+            // Start seam?
+            if (!in_seam)
+            {
+                in_seam = true;
+                current_seam_start = i;
+                current_seam_last = i;
+                b_count = 0;
+                w_count = 0;
+            }
+
+            // Update seam?
+            b_count++;
+            w_count = 0;
+        }
+        else if (c == WHITE)
+        {
+            // Cancel seam?
+            if (in_seam && b_count < wall_thicknesss)
+                in_seam = false;
+
+            // Update seam?
+            w_count++;
+            if (w_count >= wall_thicknesss)
+                current_seam_last = i;
+        }
+        else
+        {
+            assert(c == EMPTY);
+
+            // Cancel or update seam
+            do_empty_color_update(i);
+        }
+    }
+
+    do_empty_color_update(board_size);
+
+    // Handle remainder
+    if (subgame_start < board_size)
+        subgame_intervals.emplace_back(subgame_start, board_size - 1);
+
+    // Refine intervals by removing stuck pieces
+    for (pair<size_t, size_t>& sg_interval : subgame_intervals)
+    {
+        size_t& start = sg_interval.first;
+        size_t& last = sg_interval.second;
+
+        // Remove O from O*
+        while (start <= last && board[start] == WHITE)
+            start++;
+
+        // Remove X from *X
+        while (start <= last && board[last] == BLACK)
+        {
+            // Don't underflow
+            if (last == 0)
+            {
+                start = 1;
+                last = 0;
+                break;
+            }
+            last--;
+        }
+    }
+
+    // Split intervals by finding O....X splits
+    const size_t n_intervals = subgame_intervals.size();
+    for (size_t i = 0; i < n_intervals; i++)
+    {
+        pair<size_t, size_t>& sg_interval = subgame_intervals[i];
+        const size_t start = sg_interval.first;
+        const size_t last = sg_interval.second;
+
+        if (start > last)
+            continue;
+
+        bool has_black = false;
+        bool has_white = false;
+
+        size_t max_white = 0;
+        size_t min_black = std::numeric_limits<size_t>::max();
+
+        for (size_t i = start; i <= last; i++)
+        {
+            const int c = board[i];
+            if (c == BLACK)
+            {
+                has_black = true;
+                min_black = min(min_black, i);
+            }
+            else if (c == WHITE)
+            {
+                has_white = true;
+                max_white = max(max_white, i);
+            }
+        }
+
+        if (has_black && has_white && max_white < min_black)
+        {
+            // [start, max_white]
+            sg_interval.first = start;
+            sg_interval.second = max_white;
+
+            // [min_black, last]
+            subgame_intervals.emplace_back(min_black, last);
+        }
+    }
+
+    // Use intervals
+    if (subgame_intervals.size() == 1 &&                  //
+        subgame_intervals.back().first == 0 &&            //
+        subgame_intervals.back().second == board_size - 1 //
+    )
+    {
+        const optional<int> value = _identify_integer(0, board_size - 1);
+        if (value)
+        {
+            THROW_ASSERT(negate_is_safe(*value));
+            return split_result({new integer_game(*value)});
+        }
+
+        return {};
+    }
+
+    split_result sr(vector<game*>({}));
+
+    for (const pair<size_t, size_t>& sg_interval : subgame_intervals)
+    {
+        const size_t i_start = sg_interval.first;
+        const size_t i_last = sg_interval.second;
+
+        if (i_start > i_last)
+            continue;
+
+        assert(i_start <= i_last);
+        const size_t sg_size = (i_last - i_start) + 1;
+
+        const optional<int> value = _identify_integer(i_start, i_last);
+
+        if (value)
+        {
+            THROW_ASSERT(negate_is_safe(*value));
+            if (*value != 0)
+                sr->emplace_back(new integer_game(*value));
+            continue;
+        }
+
+        sr->emplace_back(new gen_toads(get_params(),
+                                       vector_substr(board, i_start, sg_size)));
+    }
+
+
+    //cout << *this << endl;
+    //for (const game* g : *sr)
+    //    cout << "\t" << *g << endl;
+    //cout << endl;
+
+    return sr;
+}
 
 move_generator* gen_toads::_create_move_generator_impl(bw to_play) const
 {
@@ -300,6 +512,77 @@ void gen_toads::_init_params(const vector<int>& params)
                  _max_jump >= 0 &&              //
                  params[3] == (params[3] & 0x1) //
     );
+}
+
+optional<int> gen_toads::_identify_integer(size_t idx_start,
+                                           size_t idx_last) const
+{
+    assert(idx_start <= idx_last);
+    if (_min_slide != 1)
+        return {};
+
+    const vector<int>& board = board_const();
+
+    int total = 0;
+    int empty_at_or_before = 0;
+
+    bool has_white = false;
+    bool has_black = false;
+
+    // left to right pass (for WHITE)
+    for (size_t i = idx_start; i <= idx_last; i++)
+    {
+        const int c = board[i];
+        assert(is_empty_black_white(c));
+
+        if (c == WHITE)
+        {
+            has_white = true;
+            total += empty_at_or_before;
+        }
+        else if (c == BLACK)
+        {
+            has_black = true;
+            break;
+        }
+        else
+            empty_at_or_before++;
+    }
+
+    if (!has_black)
+        return -total;
+
+    if (has_black && has_white)
+        return {};
+
+    total = 0;
+    empty_at_or_before = 0;
+
+    // right to left pass (for BLACK)
+    for (size_t i = idx_last; ; )
+    {
+        const int c = board[i];
+
+        if (c == BLACK)
+            total += empty_at_or_before;
+        else if (c == EMPTY)
+            empty_at_or_before++;
+        else
+        {
+            has_white = true;
+            break;
+        }
+
+        // No underflow!
+        if (i == idx_start)
+            break;
+        i--;
+    }
+
+    if (has_white)
+        return {};
+
+    return total;
 }
 
 //////////////////////////////////////////////////

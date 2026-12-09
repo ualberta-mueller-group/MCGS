@@ -58,13 +58,15 @@ protected:
     /*
        TODO how to do this?
     */
-    //split_result _split_impl() const override;
+    split_result _split_impl() const override;
     void _init_hash(local_hash& hash) const override;
     void _normalize_impl() override;
     void _undo_normalize_impl() override;
     relation _order_impl(const game* rhs) const override;
 
     void _init_params(const std::vector<int>& params);
+
+    std::optional<int> _identify_integer(size_t idx_start, size_t idx_last) const;
 
 
     int _min_slide;
