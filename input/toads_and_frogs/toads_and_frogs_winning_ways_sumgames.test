@@ -1,0 +1,43 @@
+{version 1.7}
+/* MCGS test file.
+   The toads and frogs positions in the examples in Winning Ways.
+   Sumgames only.
+   The numbering of pages and diagrams follows Volume 1, 2nd edition, AK Peters 2001.
+*/
+[integer_game] 0
+{B loss}
+
+
+/* p. 12, Fig. 15 */
+[gen_toads]
+1,1,1,0:X.O.
+1,1,1,0:.X.O
+1,1,1,0:XO..
+1,1,1,0:.XO.
+1,1,1,0:.X.O
+{B win, W loss}
+
+/* 1/2 + -1/2 + 1 + 0 + -1/2 = 1/2 */
+[gen_toads]
+1,1,1,0:X.O.
+1,1,1,0:.X.O
+1,1,1,0:XO..
+1,1,1,0:.XO.
+1,1,1,0:.X.O
+[dyadic_rational] (-1/2)
+{B loss, W loss}
+
+/* p. 65, Fig. 9 */
+[gen_toads]
+1,1,1,0:XX.OO
+1,1,1,0:XOXO.
+1,1,1,0:X.XOO
+1,1,1,0:OX.XO
+1,1,1,0:X.OXO
+1,1,1,0:.OXXO
+1,1,1,0:XX.OO
+1,1,1,0:OX.XO
+1,1,1,0:X.XOO
+[up_star] -2 *
+{B loss, W loss} /* * + 0 + up + 1/2 + * + -1 + * + 1/2 + up =  up2 * > 0 */
+

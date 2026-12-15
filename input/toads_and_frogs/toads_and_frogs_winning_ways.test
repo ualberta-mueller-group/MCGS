@@ -1,0 +1,331 @@
+{version 1.7}
+/* MCGS test file.
+   The toads and frogs positions in the examples in Winning Ways.
+   Single subgames only.
+   The numbering of pages and diagrams follows Volume 1, 2nd edition, AK Peters 2001.
+*/
+[integer_game] 0
+{B loss}
+
+
+/* p. 13, Fig. 16 */
+[gen_toads]
+1,1,1,0:X..O
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.X.O
+[dyadic_rational] (1/2)
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.O.
+[dyadic_rational] (-1/2)
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:..XO
+[integer_game] 1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.XO.
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:XO..
+[integer_game] -1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:..OX
+[integer_game] 2
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.OX.
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:OX..
+[integer_game] -2
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.O.X
+[integer_game] 1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:O.X.
+[integer_game] -1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:O..X
+{B loss, W loss}
+
+/* p. 63, Fig. 8 */
+[gen_toads]
+1,1,1,0:XX.OO
+[up_star] *
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.XOO
+[up_star] -1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:XXO.O
+[up_star] 1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:XOXO.
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.XOO
+[up_star] -1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:OX.XO
+[dyadic_rational] (-1/2)
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.OXO
+[up_star] *
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.OXXO
+[integer_game] 1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:OX.XO
+[dyadic_rational] (-1/2)
+{B loss, W loss}
+
+/* p. 70, Fig. 14 */
+[gen_toads]
+1,1,1,0:X.XOXOO
+[up_star] -2 *
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.XXOXOO
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:XOX.XOO
+[up_star] -1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:XO.XXOO
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:XOXOX.O
+[up_star] *
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:XOXO.XO
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:XOXOXO.
+{B loss, W loss}
+
+/* p.71 formula (TF)^xT.(TF)^nF examples */
+[gen_toads]
+1,1,1,0:X.O
+[up_star] *
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.XOO
+[up_star] -1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.XOXOO
+[up_star] -2 *
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.XOXOXOO
+[up_star] -3
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.XOXOXOXOO
+[up_star] -4 *
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.XOXOXOXOXOO
+[up_star] -5
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.XOXOXOXOXOXOO
+[up_star] -6 *
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.XOXOXOXOXOXOXOO
+[up_star] -7
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:X.XOXOXOXOXOXOXOXOO
+[up_star] -8 *
+{B loss, W loss}
+
+/* p. 75/76, 1 vs 1, c = 0 */
+
+[gen_toads]
+1,1,1,0:.XO.
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:..XO.
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.XO..
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:...XO.
+[integer_game] 1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.XO...
+[integer_game] -1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:....XO.
+[integer_game] 2
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.XO....
+[integer_game] -2
+{B loss, W loss}
+
+/* p. 75/76, 1 vs 1, c = 1 */
+[gen_toads]
+1,1,1,0:.X.O.
+[up_star] *
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:..X.O.
+[dyadic_rational] (1/2)
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.X.O..
+[dyadic_rational] (-1/2)
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:...X.O.
+[integer_game] 1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.X.O...
+[integer_game] -1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:....X.O.
+[integer_game] 2
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.X.O....
+[integer_game] -2
+{B loss, W loss}
+
+/* p. 75/76, 1 vs 1, c = 2 */
+[gen_toads]
+1,1,1,0:.X..O.
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:..X..O.
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.X..O..
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:...X..O.
+[integer_game] 1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.X..O...
+[integer_game] -1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:....X..O.
+[integer_game] 2
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.X..O....
+[integer_game] -2
+{B loss, W loss}
+
+/* p. 75/76, 1 vs 1, c = 3 */
+
+[gen_toads]
+1,1,1,0:.X...O.
+[up_star] *
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:..X...O.
+[dyadic_rational] (1/2)
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.X...O..
+[dyadic_rational] (-1/2)
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:...X...O.
+[integer_game] 1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.X...O...
+[integer_game] -1
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:....X...O.
+[integer_game] 2
+{B loss, W loss}
+
+[gen_toads]
+1,1,1,0:.X...O....
+[integer_game] -2
+{B loss, W loss}
+
+
