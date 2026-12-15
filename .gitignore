@@ -55,3 +55,7 @@ database.bin
 test.bin
 
 __pycache__
+cmake_install.cmake
+/CMakeFiles
+CMakeCache.txt
+Makefile
