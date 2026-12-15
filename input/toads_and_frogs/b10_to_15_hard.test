@@ -1,0 +1,31 @@
+{version 1.7}
+
+/*----------- b = 10 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXX..........OOOOOOO /* b = 10, a = 7: not 0 */
+{B win}
+
+[gen_toads]
+1,1,1,0:XXXXXXX..........OOOOOOO /* b = 10, a = 7: not * */
+[up_star] *
+{B win}
+
+[gen_toads]
+1,1,1,0:XXXXXXX..........OOOOOOO /* b = 10, a = 7: not *2 */
+[nimber] 2
+{B win}
+
+[gen_toads]
+1,1,1,0:XXXXXX.............OOOOOO /* b = 13, a = 6 */
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXX..............OOOOOO /* b = 14, a = 6 */
+{B loss}
+
+
+[gen_toads]
+1,1,1,0:XXXXXX...............OOOOOO /* b = 15, a = 6 */
+[up_star] *
+{B loss}
