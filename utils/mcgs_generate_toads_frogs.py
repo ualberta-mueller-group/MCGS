@@ -28,7 +28,14 @@ def write_minus_G(game: str):
             print("{B loss}")
     else:
         print("{W loss}")
-    
+
+def write_star():
+    print("[up_star] *")
+
+def write_star_result(a: int, b: int):
+    write_case(a, b)
+    write_minus_G("[up_star] *")
+
 def write_result(b: str, w: str):
     if PRINT_B:
         if PRINT_W:
@@ -37,6 +44,10 @@ def write_result(b: str, w: str):
             print(f"{{B {b}}}")
     else:
         print(f"{{W {w}}}")
+
+def write_zero(a: int, b: int):
+    write_case(a, b)
+    write_result("loss", "loss")
     
 def write_unknown_result():
     if PRINT_B:
@@ -73,17 +84,13 @@ def write_all_values(b: int, value: list[str]):
 def write_b1():
     b: int = 1 # all *
     for a in range(1, MAX + 1):
-        write_case(a, b)
-        write_minus_G("[up_star] *")
+        write_star_result(a, b)
 
 def write_b2():
     b = 2
     # 0, *, switch 1/8, rest all N
-    write_case(1, b)
-    write_result("loss", "loss")
-
-    write_case(2, b)
-    write_minus_G("[up_star] *")
+    write_zero(1, b)
+    write_star_result(2, b)
 
     write_case(3, b)
     write_minus_G("[switch_game] (1/8 -1/8)")
@@ -95,40 +102,28 @@ def write_b2():
 
 def write_b3():
     b = 3 # all * except (3,3) = 0
-    write_case(1, b)
-    write_minus_G("[up_star] *")
-    write_case(2, b)
-    write_minus_G("[up_star] *")
-    write_case(3, b)
-    write_result("loss", "loss")
+    write_star_result(1, b)
+    write_star_result(2, b)
+    write_zero(3, b)
     for a in range(4, MAX + 1):
-        write_case(a, b)
-        write_minus_G("\n[up_star] *")
+        write_star_result(a, b)
 
 def write_b4():
     b = 4 # all * except a=1 and a=4: 0
-    write_case(1, b)
-    write_result("loss", "loss")
-    write_case(2, b)
-    write_minus_G("[up_star] *")
-    write_case(3, b)
-    write_minus_G("[up_star] *")
-    write_case(4, b)
-    write_result("loss", "loss")
+    write_zero(1, b)
+    write_star_result(2, b)
+    write_star_result(3, b)
+    write_zero(4, b)
     for a in range(5, 13 + 1):
-        write_case(a, b)
-        write_minus_G("[up_star] *")
+        write_star_result(a, b)
 
 def write_b5(): 
     b = 5 # *, 0, 0, 0, then all *
-    write_case(1, b)
-    write_minus_G("[up_star] *")
+    write_star_result(1, b)
     for a in range(2, 4 + 1):
-        write_case(a, b)
-        write_result("loss", "loss")
+        write_zero(a, b)
     for a in range(5, 10 + 1):
-        write_case(a, b)
-        write_minus_G("[up_star] *")
+        write_star_result(a, b)
 
 def write_b6():
     write_all_values(6, ["0", "0", "*", "0", "0", "*", "*", "*", "*"])
@@ -140,15 +135,26 @@ def write_b9():
     write_all_values(9, ["*", "0", "0", "*", "0", "*", "*", "*"])
 def write_b10():
     write_all_values(10, ["0", "0", "0", "0", "0", "0"])
+    write_case(a=7, b=10)# not 0, not *, not *2
+    write_result("win", "win")
     write_case(a=7, b=10)
-    # not 0, not *
+    write_star()
+    write_result("win", "win")
+    write_case(a=7, b=10)
+    print("[nimber] 2")
+    write_result("win", "win")
+    
     
 def write_b11():
     write_all_values(11, ["*", "0", "0", "0", "*", "*", "*"])
 def write_b12():
     write_range(a_start = 1, a_end = 5 + 1, b=12, value = "0")
+    write_case(a=6, b=12) # not 0, not *
+    write_result("win", "win")
     write_case(a=6, b=12)
-    # not 0, not *
+    write_star()
+    write_result("win", "win")
+    
 def write_b13():
     write_all_values(13, ["*", "*", "0", "0", "0", "0"])
 def write_b14():
@@ -165,12 +171,27 @@ def write_b16_to_30():
     write_range(a_start = 1, a_end = 5 + 1, b=22, value = "0")
     write_all_values(23, ["*", "0", "0", "0"])
     write_range(a_start = 1, a_end = 4 + 1, b=24, value = "0")
-    write_all_values(25, ["*", "*", "0"])
-    write_range(a_start = 1, a_end = 3 + 1, b=26, value = "0")
-    write_all_values(27, ["*", "0", "0"])
-    write_range(a_start = 1, a_end = 3 + 1, b=28, value = "0")
-    write_all_values(29, ["*", "0", "*"])
-    write_range(a_start = 1, a_end = 3 + 1, b=30, value = "0")
+    write_all_values(25, ["*", "*", "0", "0"])
+    write_range(a_start = 1, a_end = 4 + 1, b=26, value = "0")
+    write_all_values(27, ["*", "0", "0", "0"])
+    write_range(a_start = 1, a_end = 4 + 1, b=28, value = "0")
+    write_all_values(29, ["*", "0", "*", "0"])
+    write_range(a_start = 1, a_end = 4 + 1, b=30, value = "0")
+
+A2_LIMIT: int = 1000+1
+
+def write_a2_zeroes():
+    a = 2
+    for b in range(5, A2_LIMIT):
+        if b % 6 != 1:
+            write_case(a, b)
+            write_result("loss", "loss")
+
+def write_a2_stars():
+    a = 2
+    for b in range(7, A2_LIMIT, 6):
+        assert b % 6 == 1
+        write_star_result(a, b)
 
 assert PRINT_B or PRINT_W
 write_header()
@@ -190,6 +211,8 @@ MAX = 14
 # write_b13()
 # write_b14()
 # write_b15()
-write_b16_to_30()
+# write_b16_to_30()
+# write_a2_zeroes()
+write_a2_stars()
 
 
