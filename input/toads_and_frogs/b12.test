@@ -21,4 +21,11 @@
 {B loss}
 
 [gen_toads]
-1,1,1,0:XXXXXX............OOOOOO /* b = 12, a = 6 */
+1,1,1,0:XXXXXX............OOOOOO /* b = 12, a = 6, not 0 */
+{B win}
+
+[gen_toads]
+1,1,1,0:XXXXXX............OOOOOO /* b = 12, a = 6, not * */
+[up_star] *
+{B win}
+
