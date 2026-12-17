@@ -116,6 +116,11 @@ with white playing first:
 ./MCGS "[clobber_1xn] XOXOXO {B, W}"
 ```
 
+The same example is available as a smoke-test target:
+```
+cmake --build build -t readme_smoke
+```
+
 For details about using `./MCGS`, see `./MCGS
 --help`. Some command line arguments are meant to be used together, and will
 have no effect when they aren't. This is detailed in the `--help` output, and
