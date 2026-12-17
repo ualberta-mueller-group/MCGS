@@ -3,6 +3,8 @@
 cmake_minimum_required(VERSION 4.2)
 project(mcgs-cmake)
 
+include(CTest)
+
 find_program(CCACHE_PROGRAM ccache)
 
 if (CCACHE_PROGRAM)
@@ -367,15 +369,18 @@ if ((NOT DEFINED ONLY_EMIT) OR ("${ONLY_EMIT}" STREQUAL "MCGS"))
 endif()
 
 #################### MCGS_test executable, and dependent scripts
-if ((NOT DEFINED ONLY_EMIT) OR ("${ONLY_EMIT}" STREQUAL "MCGS_test"))
+if (BUILD_TESTING AND
+    ((NOT DEFINED ONLY_EMIT) OR ("${ONLY_EMIT}" STREQUAL "MCGS_test")))
     file(GLOB mcgs_test_SRC CONFIGURE_DEPENDS test/*.cpp src/*.cpp)
     add_executable(MCGS_test EXCLUDE_FROM_ALL ${mcgs_test_SRC} ${cgt_lib_SRC})
     target_include_directories(MCGS_test PRIVATE ${cgt_lib_INC})
     target_link_libraries(MCGS_test PRIVATE mcgs_test_flags)
 
-    add_custom_target(test
-        COMMAND $<TARGET_FILE:MCGS_test>
-        DEPENDS MCGS_test
+    add_test(NAME unit COMMAND $<TARGET_FILE:MCGS_test>)
+
+    add_custom_target(check
+        COMMAND ${CMAKE_CTEST_COMMAND} --output-on-failure
+        DEPENDS MCGS MCGS_test
         VERBATIM
         USES_TERMINAL
     )

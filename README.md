@@ -91,13 +91,9 @@ more threads, i.e. to build using 4 threads:
 cmake --build build -j4
 ```
 
-To run all unit tests, run:
+To build and run all unit tests through CTest, run:
 ```
-cmake --build build -t test
-```
-or:
-```
-cmake --build build -j4 -t test
+cmake --build build -j4 -t check
 ```
 This will build and then run `./MCGS_test`, and on successful completion of
 unit tests, the text "SUCCESS" should appear. Running all tests may take ~30 seconds
