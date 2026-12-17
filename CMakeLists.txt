@@ -46,6 +46,9 @@ If 1, compiles and links with AddressSanitizer to find memory errors \
 at runtime. See `src/asan_options.cpp` for enabled checks."
 )
 
+option(MCGS_NATIVE_ARCH
+"Enable -march=native and -mtune=native for non-WASM GCC/Clang builds." ON)
+
 set(ONLY_EMIT "" CACHE STRING
 "Values: ([Undefined],\"MCGS\",\"MCGS_test\"). Only emit the specified \
 executable. Used when running `run-clang-tidy`, to prevent \
@@ -163,9 +166,14 @@ else()
     target_compile_options(mcgs_flags_common INTERFACE
         -Wall
         -O3
-        $<$<NOT:${WASM}>:-march=native>
-        $<$<NOT:${WASM}>:-mtune=native>
     )
+
+    if (NOT WASM AND MCGS_NATIVE_ARCH)
+        target_compile_options(mcgs_flags_common INTERFACE
+            -march=native
+            -mtune=native
+        )
+    endif()
 
 endif()
 
