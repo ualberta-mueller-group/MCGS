@@ -46,6 +46,12 @@ If 1, compiles and links with AddressSanitizer to find memory errors \
 at runtime. See `src/asan_options.cpp` for enabled checks."
 )
 
+set(UBSAN "0" CACHE STRING
+"Compile with UndefinedBehaviorSanitizer? ([0]/1). \
+If 1, compiles and links with UndefinedBehaviorSanitizer and exits on the \
+first detected error. Not supported with MSVC."
+)
+
 set(ONLY_EMIT "" CACHE STRING
 "Values: ([Undefined],\"MCGS\",\"MCGS_test\"). Only emit the specified \
 executable. Used when running `run-clang-tidy`, to prevent \
@@ -103,6 +109,19 @@ if (NOT
     )
 )
     message(FATAL_ERROR "Bad value for ASAN: \"${ASAN}\"")
+endif()
+
+if (NOT
+    (
+        (UBSAN GREATER_EQUAL 0) AND
+        (UBSAN LESS_EQUAL 1)
+    )
+)
+    message(FATAL_ERROR "Bad value for UBSAN: \"${UBSAN}\"")
+endif()
+
+if (MSVC AND (UBSAN EQUAL 1))
+    message(FATAL_ERROR "UBSAN=1 is not supported with MSVC")
 endif()
 
 if (NOT 
@@ -249,6 +268,22 @@ else()
 
 endif()
 
+#################### UBSAN=1 flags
+add_library(ubsan_flags INTERFACE)
+
+if (NOT MSVC)
+    target_compile_options(ubsan_flags INTERFACE
+        -g
+        -fsanitize=undefined
+        -fno-sanitize-recover=undefined
+    )
+
+    target_link_options(ubsan_flags INTERFACE
+        -fsanitize=undefined
+        -fno-sanitize-recover=undefined
+    )
+endif()
+
 ############################## WASM flags
 #################### Common WASM flags
 add_library(wasm_flags_common INTERFACE)
@@ -296,6 +331,7 @@ target_link_libraries(mcgs_flags INTERFACE
     $<$<NOT:${WASM}>:Threads::Threads>
 
     $<$<STREQUAL:${ASAN},1>:asan_flags>
+    $<$<STREQUAL:${UBSAN},1>:ubsan_flags>
 
     $<$<STREQUAL:${DEBUG_MESSAGES},1>:mcgs_flags_debug_messages>
 
@@ -322,6 +358,7 @@ target_link_libraries(mcgs_test_flags INTERFACE
     $<$<NOT:${WASM}>:Threads::Threads>
 
     $<$<STREQUAL:${ASAN},1>:asan_flags>
+    $<$<STREQUAL:${UBSAN},1>:ubsan_flags>
 
     $<$<STREQUAL:${DEBUG_MESSAGES},1>:mcgs_flags_debug_messages>
 
