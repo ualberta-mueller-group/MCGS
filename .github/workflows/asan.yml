@@ -1,0 +1,29 @@
+name: AddressSanitizer
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  asan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install CMake
+        run: python -m pip install cmake==4.2.0
+      - name: Initialize dependency
+        run: |
+          git config submodule.libs/cgt_lib.url https://github.com/ualberta-mueller-group/cgt_lib.git
+          git submodule update --init
+      - name: Configure
+        run: cmake -B build -DASAN=1
+      - name: Test
+        env:
+          ASAN_OPTIONS: detect_leaks=1
+        run: cmake --build build --target test --parallel 2
