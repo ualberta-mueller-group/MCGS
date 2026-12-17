@@ -80,6 +80,13 @@ First download this repository, and enter its directory. Either download from th
 `git clone --recursive https://github.com/ualberta-mueller-group/MCGS.git`
 (the `--recursive` ensures dependencies are downloaded).
 
+The repository includes `debug`, `release`, and `asan` CMake presets. For
+example:
+```
+cmake --preset debug
+cmake --build --preset debug
+```
+
 To build the program, `./MCGS`, from the project's root directory run:
 ```
 cmake -B build
