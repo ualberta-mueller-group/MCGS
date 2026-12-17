@@ -364,6 +364,15 @@ if ((NOT DEFINED ONLY_EMIT) OR ("${ONLY_EMIT}" STREQUAL "MCGS"))
     add_executable(MCGS ${mcgs_SRC} ${cgt_lib_SRC})
     target_include_directories(MCGS PRIVATE ${cgt_lib_INC})
     target_link_libraries(MCGS PRIVATE mcgs_flags)
+
+    add_custom_target(readme_smoke
+        COMMAND ${CMAKE_COMMAND}
+            -DMCGS_EXECUTABLE=$<TARGET_FILE:MCGS>
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/readme-smoke.cmake
+        DEPENDS MCGS
+        VERBATIM
+        USES_TERMINAL
+    )
 endif()
 
 #################### MCGS_test executable, and dependent scripts
