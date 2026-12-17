@@ -155,30 +155,49 @@ std::string global_option<T>::get_default_str() const
 //////////////////////////////////////////////////////////// Options
 namespace global {
 
+// Seed for the main random generator; 0 uses the current epoch time.
 extern global_option<uint64_t> random_seed;
+// Simplify sums of built-in CGT values before and during search.
 extern global_option<bool> simplify_basic_cgt;
+// Number of index bits in the partisan sum-game transposition table.
 extern global_option<size_t> tt_sumgame_idx_bits;
+// Number of index bits in the impartial sum-game transposition table.
 extern global_option<size_t> tt_imp_sumgame_idx_bits;
+// Load and query the combinatorial-game database during search.
 extern global_option<bool> use_db;
+// Replace partisan subgames with simplest equal games from the database.
 extern global_option<bool> use_seg;
+// Clear transposition tables between testing-framework cases.
 extern global_option<bool> clear_tt;
+// Order each generated move list from its middle outwards.
 extern global_option<bool> pitm;
+// Restrict simplest-equal-game replacement to individual subgames.
 extern global_option<bool> single_seg;
+// Count distinct sums encountered during search for instrumentation.
 extern global_option<bool> count_sums;
+// Seed for experiment-data generation; 0 uses the current epoch time.
 extern global_option<uint64_t> experiment_seed;
 // Use MEX algorithm for impartial games instead of Lemoine - Viennot
 extern global_option<bool> impartial_algorithm_mex;
 // Use virtual game::complexity_score() to define the hardest subgame in sum
 extern global_option<bool> use_complexity_score;
+// Alternate BLACK and WHITE moves when wrapping a partisan game as impartial.
 extern global_option<bool> imp_wrapper_alternate_color;
 
+// Normalize subgames after each move.
 extern global_option<bool> play_normalize;
+// Skip move generators for duplicate subgames in a sum.
 extern global_option<bool> dedupe_movegen;
 
+// Suppress deferred runtime warnings.
 extern global_option<bool> silence_warnings;
+// Print transposition-table sizes after solving.
 extern global_option<bool> print_ttable_size;
+// Split newly played subgames when possible; currently an internal option.
 extern global_option<bool> play_split;
+// Print metadata and statistics for the loaded database.
 extern global_option<bool> print_db_info;
+// Enable ANSI colors in the interactive player.
 extern global_option<bool> player_color;
 
 } // namespace global
