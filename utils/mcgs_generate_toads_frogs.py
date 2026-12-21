@@ -16,7 +16,7 @@ def write_case(a: int, b: int):
     print("X" * a, end = '')
     print("." * b, end = '')
     print("O" * a, end = '')
-    print(f" /* b = {b}, a = {a} */")
+    print(f" /* ({a}, {b}) */")
 
 # check that case - G = 0
 def write_minus_G(game: str):
