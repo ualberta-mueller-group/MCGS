@@ -93,7 +93,7 @@ Read the other known theorems carefully.
 
 <h2>Table with Summary of Results</h2>
 <p>
-This table extends calr3's table 
+This table copies and extends calr3's table 
 <a href="https://github.com/calr3/toads-and-frogs-erickson/blob/main/README.md#values-of-the-starting-positions">Values of the starting positions</a>
  (MIT licensed) by adding results from recent MCGS runs, and confirms the results of calr3's C++ solvers with an independent MCGS run.
 Results from calr3 site as of Dec 5, 2026
@@ -333,7 +333,7 @@ and MCGS agrees for the concrete (a,b) values in the table.
   <td>0</td>
   <td>*</td>
   <td>*</td>
-  <td class="yellow">*</td>
+  <td>*</td>
   <td></td>
   <td></td>
   <td></td>
@@ -688,6 +688,19 @@ and MCGS agrees for the concrete (a,b) values in the table.
 </tbody>
 </table>
 
-Outside of table: 
+<h2>Comments</h2>
+<p>
+(a = 7, b = 11) is now also solved by MCGS, but it took a long time,
+almost 33 hours (on a very old machine though).
+</p>
+<p>
+(8, 9) still timed out on the same machine after almost 3.5 days and 177627703995 nodes.
+</p>
+
+<h2>More results, Outside of Table</h2>
+<p>: 
+MCGS also agrees with theory on all cases (a=2, b &leq; 1000). (Test files <code>a2_stars.test</code> and
+<code>a2_zeroes.test</code>)
+</p>
 </body>
 </html>

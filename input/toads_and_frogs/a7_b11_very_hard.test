@@ -1,0 +1,8 @@
+{version 1.7}
+
+/*----------- b = 11 ----------- */
+
+[gen_toads]
+1,1,1,0:XXXXXXX...........OOOOOOO /* b = 11, a = 7 */
+[up_star] *
+{B loss}

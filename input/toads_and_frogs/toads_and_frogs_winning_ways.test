@@ -328,4 +328,12 @@
 [integer_game] -2
 {B loss, W loss}
 
+/* p.127 minies */
+[gen_toads]
+1,1,1,0:XXXO.O
+{B loss, W win}
 
+[gen_toads]
+1,1,1,0:XXXO.O
+cgt:{1/4|0||0}:cgt
+{B loss, W loss}

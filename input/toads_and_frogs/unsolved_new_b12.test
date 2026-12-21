@@ -1,7 +1,0 @@
-{version 1.7}
-
-/* Unsolved new cases, not in calr3's table */
-
-[gen_toads]
-1,1,1,0:XXXXXXX............OOOOOOO /* b = 12, a = 7 */
-{B }
