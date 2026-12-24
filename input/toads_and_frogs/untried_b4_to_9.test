@@ -1,0 +1,26 @@
+{version 1.7}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXXXX.....OOOOOOOOOOOO /* (a = 12, b = 5) */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXXXXXXXX....OOOOOOOOOOOOOOOO /* (a = 16, b = 4) */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXXX......OOOOOOOOOOO /* (a = 11, b = 6) */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXXX.......OOOOOOOOOO /* (a = 10, b = 7) */
+[up_star] *
+{B loss}
+
+[gen_toads]
+1,1,1,0:XXXXXXXXX........OOOOOOOOO /* (a = 9, b = 8) */
+[up_star] *
+{B loss}
